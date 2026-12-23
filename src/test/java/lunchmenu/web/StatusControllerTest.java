@@ -8,7 +8,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 /** Loads only the web layer and sends it pretend requests, so no real server is needed. */
-@WebMvcTest
+@WebMvcTest(StatusController.class)
 class StatusControllerTest {
 
     @Autowired
