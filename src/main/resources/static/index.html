@@ -16,6 +16,7 @@
       <div>
         <p class="school">Brien McMahon High School</p>
         <h1>Lunch menu</h1>
+        <p id="demo-note" class="demo-note" hidden>Demo mode: these menus are made up.</p>
       </div>
       <button type="button" id="sign-out" class="quiet-button" hidden>Sign out</button>
     </div>
@@ -23,13 +24,7 @@
 
   <main id="main" class="page" tabindex="-1">
     <noscript><p class="notice">This page needs JavaScript to show the menu.</p></noscript>
-    <p id="demo-note" class="notice" hidden>Demo mode: these menus are made up.</p>
     <p id="outdated-note" class="notice notice-warning" hidden></p>
-
-    <p class="allergy-note">
-      <strong>Have an allergy?</strong> Labels can be missing or wrong.
-      Always check with cafeteria staff before you eat.
-    </p>
 
     <div class="toolbar">
       <div class="view-switch" role="group" aria-label="Choose a view">
@@ -60,6 +55,9 @@
     </div>
 
     <h2 id="menu-title" tabindex="-1">Loading…</h2>
+    <p class="allergy-note">
+      <strong>Allergies?</strong> Labels can be missing or wrong. Always check with cafeteria staff.
+    </p>
     <p id="result-count" class="hint" role="status"></p>
     <div id="menu"></div>
     <p id="updated" class="hint"></p>

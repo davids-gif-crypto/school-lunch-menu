@@ -116,7 +116,7 @@ function drawToday(week) {
 function drawWeek(week) {
   const isWeekend = (day) => day.status === 'WEEKEND';
   const days = week.days.filter((day) => !isWeekend(day));
-  page.title.textContent = `Week of ${formatDay(days[0].date)}`;
+  page.title.textContent = `Week of ${formatDay(days[0].date, { weekday: undefined })}`;
 
   let shown = 0;
   let total = 0;
@@ -138,7 +138,7 @@ function drawDay(day, stations, isToday) {
   }
   const count = countFoods(stations);
   const details = create('details', { className: 'day' },
-    create('summary', {}, heading, create('span', { className: 'hint' }, foodCount(count))),
+    create('summary', {}, heading, ' ', create('span', { className: 'hint' }, foodCount(count))),
     drawStations(stations, 'h4'));
   details.open = isToday || (isFiltering() && count > 0);
   return details;
@@ -227,9 +227,9 @@ function foodCount(count) {
 }
 
 /** Noon keeps the date from slipping to the day before in some time zones. */
-function formatDay(date) {
+function formatDay(date, options = {}) {
   return new Date(`${date}T12:00:00`).toLocaleDateString('en-US',
-    { weekday: 'long', month: 'long', day: 'numeric' });
+    { weekday: 'long', month: 'long', day: 'numeric', ...options });
 }
 
 function formatTime(instant) {
