@@ -1,5 +1,7 @@
 # McMahon Lunch Menu
 
+[![Tests](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/davids-gif-crypto/school-lunch-menu/actions/workflows/tests.yml)
+
 A web app that will show the school lunch menu to students at Brien McMahon High
 School in Norwalk, CT.
 
