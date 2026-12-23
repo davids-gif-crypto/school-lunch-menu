@@ -1,5 +1,5 @@
 # Step 1: build the app with the full Java kit
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 # mvnw checks the fingerprint of Maven's .zip file. Without unzip it would fetch a different file.
 RUN apt-get update && apt-get install -y --no-install-recommends unzip
 WORKDIR /build
@@ -9,7 +9,7 @@ COPY src src
 RUN ./mvnw -B -ntp -DskipTests package
 
 # Step 2: run it on a smaller image with only what Java needs to run
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN useradd --system lunchmenu && mkdir /data && chown lunchmenu /data
 COPY --from=build /build/target/lunch-menu-*.jar /app/lunch-menu.jar
 USER lunchmenu
