@@ -1,5 +1,7 @@
 # Step 1: build the app with the full Java kit
 FROM eclipse-temurin:21-jdk AS build
+# mvnw checks the fingerprint of Maven's .zip file. Without unzip it would fetch a different file.
+RUN apt-get update && apt-get install -y --no-install-recommends unzip
 WORKDIR /build
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
