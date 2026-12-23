@@ -1,0 +1,48 @@
+{
+  "start_date": "2030-03-04",
+  "menu_type_id": 1,
+  "id": 1,
+  "a_new_field_we_do_not_know": {"anything": true},
+  "days": [
+    {"date": "2030-03-03", "menu_items": []},
+    {
+      "date": "2030-03-04",
+      "menu_items": [
+        {"position": 0, "text": "Sample Grill", "is_section_title": true, "is_station_header": true, "is_holiday": false, "food": null},
+        {
+          "position": 1, "text": "", "is_section_title": false, "is_station_header": false, "is_holiday": false,
+          "food": {
+            "name": "Rocket Burger",
+            "description": "A made-up burger\nfor testing.",
+            "rounded_nutrition_info": {"calories": 410.0, "g_fat": 12.0},
+            "icons": {"food_icons": [{"name": "Wheat"}, {"name": "Milk"}, {"name": "Milk"}], "myplate_icons": []}
+          }
+        },
+        {"position": 3, "text": "Sample Salad Bar", "is_section_title": true, "is_station_header": true, "is_holiday": false, "food": null},
+        {
+          "position": 4, "text": "", "is_section_title": false, "is_station_header": false, "is_holiday": false,
+          "food": {
+            "name": "Moon Greens",
+            "description": "",
+            "rounded_nutrition_info": {"calories": null},
+            "icons": {"food_icons": [], "myplate_icons": []}
+          }
+        },
+        {
+          "position": 2, "text": "", "is_section_title": false, "is_station_header": false, "is_holiday": false,
+          "food": {
+            "name": "Comet Fries",
+            "description": "Listed out of order on purpose.",
+            "rounded_nutrition_info": {"calories": 219.6},
+            "icons": {"food_icons": [{"name": "Tree Nuts"}, {"name": "Mystery Label"}]}
+          }
+        }
+      ]
+    },
+    {"date": "2030-03-05", "menu_items": [{"position": 0, "text": "Made-Up Day", "is_holiday": true, "food": null}]},
+    {"date": "2030-03-06", "menu_items": [{"position": 0, "text": "", "is_holiday": true, "food": null}]},
+    {"date": "2030-03-07", "menu_items": []},
+    {"date": "2030-03-08", "menu_items": []},
+    {"date": "2030-03-09", "menu_items": []}
+  ]
+}
