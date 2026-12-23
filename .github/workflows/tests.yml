@@ -25,5 +25,29 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Build and run all tests
+      - name: Build and run all Java tests
         run: ./mvnw -B -ntp verify
+
+      - name: Test the search and allergen filter
+        run: node --test src/test/js/menu-filter.test.js
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build -t lunch-menu .
+
+      - name: Start demo mode and check that it serves a menu
+        run: |
+          docker run -d --name demo -p 127.0.0.1:8080:8080 -e SPRING_PROFILES_ACTIVE=demo lunch-menu
+          curl --retry 30 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8080/api/menu | grep -q '"demo":true'
+          test "$(docker exec demo whoami)" = lunchmenu
+
+      - name: Show the app's log if something went wrong
+        if: failure()
+        run: docker logs demo

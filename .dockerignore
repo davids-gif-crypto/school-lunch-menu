@@ -1,0 +1,6 @@
+# Copy only what the build needs. Secrets and saved menus can never end up in the image.
+*
+!.mvn
+!mvnw
+!pom.xml
+!src
