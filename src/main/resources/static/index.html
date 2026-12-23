@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>McMahon lunch menu</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the menu</a>
+
+  <header class="site-header">
+    <div class="page site-header-row">
+      <div>
+        <p class="school">Brien McMahon High School</p>
+        <h1>Lunch menu</h1>
+      </div>
+      <button type="button" id="sign-out" class="quiet-button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <noscript><p class="notice">This page needs JavaScript to show the menu.</p></noscript>
+    <p id="demo-note" class="notice" hidden>Demo mode: these menus are made up.</p>
+    <p id="outdated-note" class="notice notice-warning" hidden></p>
+
+    <p class="allergy-note">
+      <strong>Have an allergy?</strong> Labels can be missing or wrong.
+      Always check with cafeteria staff before you eat.
+    </p>
+
+    <div class="toolbar">
+      <div class="view-switch" role="group" aria-label="Choose a view">
+        <button type="button" id="show-today" aria-pressed="true">Today</button>
+        <button type="button" id="show-week" aria-pressed="false">Week</button>
+      </div>
+      <form id="filters" role="search">
+        <label for="search">Find a food</label>
+        <input type="search" id="search" autocomplete="off" spellcheck="false">
+      </form>
+    </div>
+
+    <details class="allergen-filter">
+      <summary>Hide foods by allergen label<span id="hidden-count"></span></summary>
+      <fieldset>
+        <legend>Hide foods labeled with:</legend>
+        <div id="allergen-choices" class="choices"></div>
+        <p class="hint">
+          A food with no label may still contain an allergen.
+          Your choices stay on this device and are cleared when you close the page.
+        </p>
+      </fieldset>
+    </details>
+
+    <div id="week-switch" class="week-switch" hidden>
+      <button type="button" id="previous-week">Previous week</button>
+      <button type="button" id="next-week">Next week</button>
+    </div>
+
+    <h2 id="menu-title" tabindex="-1">Loading…</h2>
+    <p id="result-count" class="hint" role="status"></p>
+    <div id="menu"></div>
+    <p id="updated" class="hint"></p>
+  </main>
+</body>
+</html>
