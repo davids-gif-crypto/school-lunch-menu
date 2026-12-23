@@ -19,11 +19,13 @@ import lunchmenu.menu.WeekOutOfRangeException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
 @WebMvcTest(MenuController.class)
+@AutoConfigureMockMvc(addFilters = false) // sign-in has its own tests
 class MenuControllerTest {
 
     private static final LocalDate SUNDAY = LocalDate.of(2030, 3, 3);
