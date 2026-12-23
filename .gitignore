@@ -1,0 +1,23 @@
+# Build output
+target/
+
+# Secrets: real values live in environment variables, never in git
+.env
+.env.*
+!.env.example
+
+# Saved menu data (the local SQLite cache)
+data/
+*.db
+*.db-*
+*.sqlite*
+
+# Private notes, kept off GitHub
+docs/INTERVIEW_NOTES.md
+
+# Editors, tools and operating systems
+.idea/
+*.iml
+.vscode/
+.claude/
+.DS_Store
